@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
     ENVIRONMENT: str = "production"  # production | development
 
+    # 微信小程序配置
+    WX_APPID: str = ""
+    WX_APP_SECRET: str = ""
+
     model_config = SettingsConfigDict(env_file=BASE_DIR / ".env", extra="ignore")
 
 

@@ -1,0 +1,112 @@
+<!-- pages/index/index.wxml - 农场主页 -->
+<view class="page-farm">
+
+  <!-- 顶部状态栏 -->
+  <view class="status-bar card">
+    <view class="flex-row">
+      <view class="user-info">
+        <image class="avatar" src="{{userInfo.avatar_url || '/images/default-avatar.png'}}" mode="aspectFill" />
+        <view class="user-text">
+          <text class="nickname">{{userInfo.nickname || '农场新手'}}</text>
+          <text class="level-badge">Lv.{{level}}</text>
+        </view>
+      </view>
+      <view class="coins-display">
+        <text class="coin-emoji">🪙</text>
+        <text class="coins-value">{{coins}}</text>
+      </view>
+    </view>
+    <view class="exp-bar">
+      <view class="progress-bar"><view class="fill" style="width: {{exp / expMax * 100}}%"></view></view>
+      <text class="exp-text">EXP {{exp}}/{{expMax}}</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作栏 -->
+  <view class="action-bar flex-between">
+    <view class="action-btn" bindtap="harvestAll">
+      <text>🌾 一键收获</text>
+    </view>
+    <view class="action-btn" bindtap="loadFarmData">
+      <text>🔄 刷新</text>
+    </view>
+  </view>
+
+  <!-- 农场网格 -->
+  <view class="farm-grid" wx:if="{{!loading}}">
+    <view
+      wx:for="{{plots}}"
+      wx:key="index"
+      class="plot-item {{item.is_locked ? 'locked' : ''}} {{item.is_ready ? 'ready' : ''}} {{item.is_empty ? 'empty' : ''}}"
+      data-index="{{index}}"
+      bindtap="onPlotTap"
+      bindlongpress="onPlotLongPress"
+    >
+      <!-- 锁定状态 -->
+      <view wx:if="{{item.is_locked}}" class="plot-content">
+        <text class="plot-emoji">🔒</text>
+        <text class="plot-label">未解锁</text>
+      </view>
+      <!-- 空地 -->
+      <view wx:elif="{{item.is_empty}}" class="plot-content">
+        <text class="plot-emoji empty-soil">🟫</text>
+        <text class="plot-label tap-hint">点击种植</text>
+      </view>
+      <!-- 种植中 -->
+      <view wx:else class="plot-content">
+        <text class="plot-emoji {{item.is_ready ? 'ready-emoji' : ''}}">{{item.stageInfo.emoji}}</text>
+        <!-- 健康值 -->
+        <view class="health-bar" wx:if="{{item.stageInfo.healthPercent < 80}}">
+          <view class="health-fill" style="width: {{item.stageInfo.healthPercent}}%; background: {{item.stageInfo.healthPercent > 50 ? '#4CAF50' : '#f44336'}}"></view>
+        </view>
+        <!-- 成长进度 -->
+        <view class="growth-bar">
+          <view class="growth-fill" style="width: {{item.stageInfo.progress}}%"></view>
+        </view>
+        <!-- 状态文字 -->
+        <text class="plot-status" wx:if="{{item.is_ready}}">✨可收获</text>
+        <text class="plot-status" wx:elif="{{item.stageInfo.remainTime}}">{{item.stageInfo.remainTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载农场中...</text>
+  </view>
+
+  <!-- 种植选择弹窗 -->
+  <view class="modal-mask" wx:if="{{showPlantModal}}" bindtap="closePlantModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header flex-between">
+        <text class="modal-title">🌱 选择作物</text>
+        <text class="modal-close" bindtap="closePlantModal">✕</text>
+      </view>
+      <scroll-view scroll-y class="crop-list">
+        <view
+          wx:for="{{cropList}}"
+          wx:key="id"
+          class="crop-item"
+          data-cropid="{{item.id}}"
+          bindtap="onPlantCrop"
+        >
+          <view class="crop-info">
+            <text class="crop-emoji">{{item.emoji}}</text>
+            <view class="crop-text">
+              <text class="crop-name">{{item.name}}</text>
+              <text class="crop-time">⏱ {{item.grow_time >= 60 ? (item.grow_time / 60) + '分钟' : item.grow_time + '秒'}} | 收益 +{{item.sell_price}}🪙</text>
+            </view>
+          </view>
+          <view class="crop-price">
+            <text class="price-tag {{coins < item.seed_price ? 'price-disabled' : ''}}">{{item.seed_price}} 🪙</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 飘字动画 -->
+  <view wx:for="{{floatTexts}}" wx:key="id" class="float-text">{{item.text}}</view>
+
+</view>

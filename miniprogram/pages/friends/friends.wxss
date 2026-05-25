@@ -1,0 +1,14 @@
+/* pages/friends/friends.wxss */
+.page-friends { padding: 20rpx; }
+.add-btn { text-align: center; padding: 20rpx; color: var(--primary); font-size: 28rpx; margin-bottom: 16rpx; }
+.friend-item { padding: 20rpx 24rpx; margin-bottom: 12rpx; }
+.friend-avatar { width: 72rpx; height: 72rpx; border-radius: 50%; margin-right: 16rpx; }
+.friend-info { display: flex; flex-direction: column; }
+.friend-name { font-size: 28rpx; font-weight: 500; }
+.friend-level { font-size: 22rpx; color: var(--primary); margin-top: 4rpx; }
+.friend-actions { margin-left: auto; }
+.visit-btn { background: #E3F2FD; color: #1976D2; padding: 8rpx 20rpx; border-radius: 20rpx; font-size: 24rpx; margin-left: 12rpx; }
+.steal-btn { background: #FFF3E0; color: #E65100; padding: 8rpx 20rpx; border-radius: 20rpx; font-size: 24rpx; margin-left: 12rpx; }
+.notify-item { padding: 20rpx; margin-bottom: 12rpx; }
+.notify-text { font-size: 26rpx; display: block; }
+.notify-time { font-size: 22rpx; color: #999; margin-top: 8rpx; display: block; }

@@ -1,0 +1,330 @@
+/* pages/index/index.wxss - 农场主页样式 */
+
+.page-farm {
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+}
+
+/* 状态栏 */
+.status-bar {
+  background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+  color: #fff;
+  padding: 24rpx;
+  margin: -20rpx -20rpx 20rpx -20rpx;
+  border-radius: 0 0 24rpx 24rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  border: 3rpx solid rgba(255,255,255,0.6);
+  margin-right: 16rpx;
+}
+
+.user-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+.level-badge {
+  font-size: 22rpx;
+  background: rgba(255,255,255,0.3);
+  color: #fff;
+  padding: 2rpx 12rpx;
+  border-radius: 16rpx;
+  margin-top: 4rpx;
+  display: inline-block;
+  width: fit-content;
+}
+
+.coins-display {
+  display: flex;
+  align-items: center;
+  background: rgba(0,0,0,0.15);
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+}
+
+.coin-emoji {
+  font-size: 32rpx;
+  margin-right: 8rpx;
+}
+
+.coins-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #FFD700;
+}
+
+.exp-bar {
+  margin-top: 16rpx;
+  display: flex;
+  align-items: center;
+}
+
+.exp-bar .progress-bar {
+  flex: 1;
+  height: 12rpx;
+  background: rgba(255,255,255,0.3);
+  border-radius: 6rpx;
+  margin-right: 12rpx;
+  overflow: hidden;
+}
+
+.exp-bar .fill {
+  height: 100%;
+  background: #FFD700;
+  border-radius: 6rpx;
+  transition: width 0.3s;
+}
+
+.exp-text {
+  font-size: 20rpx;
+  color: rgba(255,255,255,0.8);
+  white-space: nowrap;
+}
+
+/* 快捷操作栏 */
+.action-bar {
+  margin-bottom: 20rpx;
+}
+
+.action-btn {
+  background: var(--bg-card);
+  padding: 16rpx 32rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  box-shadow: 0 2rpx 8rpx var(--shadow);
+}
+
+.action-btn:active {
+  opacity: 0.8;
+}
+
+/* 农场网格 */
+.farm-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+  padding: 4rpx;
+}
+
+.plot-item {
+  aspect-ratio: 1;
+  background: var(--bg-card);
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.plot-item:active {
+  transform: scale(0.95);
+}
+
+.plot-item.ready {
+  border: 3rpx solid var(--gold);
+  box-shadow: 0 0 16rpx rgba(255, 215, 0, 0.3);
+}
+
+.plot-item.locked {
+  opacity: 0.5;
+  background: #e0e0e0;
+}
+
+.plot-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 8rpx;
+}
+
+.plot-emoji {
+  font-size: 56rpx;
+  line-height: 1.2;
+}
+
+.plot-emoji.ready-emoji {
+  animation: bounce 0.6s infinite alternate;
+}
+
+@keyframes bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8rpx); }
+}
+
+.empty-soil {
+  opacity: 0.6;
+}
+
+.plot-label {
+  font-size: 18rpx;
+  color: var(--text-light);
+  margin-top: 4rpx;
+}
+
+.tap-hint {
+  color: var(--primary);
+  font-size: 20rpx;
+}
+
+.plot-status {
+  font-size: 18rpx;
+  color: var(--text-secondary);
+  margin-top: 2rpx;
+}
+
+/* 健康值条 */
+.health-bar {
+  width: 80%;
+  height: 6rpx;
+  background: #eee;
+  border-radius: 3rpx;
+  margin-top: 4rpx;
+  overflow: hidden;
+}
+
+.health-fill {
+  height: 100%;
+  border-radius: 3rpx;
+  transition: width 0.3s;
+}
+
+/* 成长进度条 */
+.growth-bar {
+  width: 80%;
+  height: 6rpx;
+  background: #e8f5e9;
+  border-radius: 3rpx;
+  margin-top: 2rpx;
+  overflow: hidden;
+}
+
+.growth-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 3rpx;
+  transition: width 0.3s;
+}
+
+/* 加载 */
+.loading {
+  padding: 80rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading-text {
+  margin-top: 16rpx;
+  color: var(--text-light);
+  font-size: 26rpx;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+}
+
+.modal-content {
+  width: 100%;
+  max-height: 75vh;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 24rpx;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+
+.modal-close {
+  font-size: 36rpx;
+  color: var(--text-light);
+  padding: 8rpx;
+}
+
+.crop-list {
+  height: 60vh;
+}
+
+.crop-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.crop-item:active {
+  background: #f5f5f5;
+}
+
+.crop-info {
+  display: flex;
+  align-items: center;
+}
+
+.crop-emoji {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.crop-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.crop-name {
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.crop-time {
+  font-size: 22rpx;
+  color: var(--text-light);
+  margin-top: 4rpx;
+}
+
+.price-tag {
+  font-size: 28rpx;
+  color: var(--accent);
+  font-weight: 600;
+  background: #FFF3E0;
+  padding: 6rpx 16rpx;
+  border-radius: 16rpx;
+}
+
+.price-disabled {
+  color: #ccc;
+  background: #f5f5f5;
+}

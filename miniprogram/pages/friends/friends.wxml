@@ -1,0 +1,50 @@
+<!-- pages/friends/friends.wxml -->
+<view class="page-friends">
+  <!-- Tab -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'friends' ? 'active' : ''}}" data-tab="friends" bindtap="onTabChange">👥 好友</view>
+    <view class="tab-item {{activeTab === 'notify' ? 'active' : ''}}" data-tab="notify" bindtap="onTabChange">🔔 消息</view>
+  </view>
+
+  <!-- 好友列表 -->
+  <view wx:if="{{activeTab === 'friends'}}">
+    <view class="add-btn card" bindtap="onAddFriend">
+      <text>➕ 添加好友</text>
+    </view>
+    <view wx:if="{{friends.length === 0 && !loading}}" class="empty-state">
+      <text class="icon">👥</text>
+      <text>还没有好友，快去添加吧</text>
+    </view>
+    <view wx:for="{{friends}}" wx:key="id" class="friend-item card">
+      <view class="flex-row">
+        <image class="friend-avatar" src="{{item.avatar_url || '/images/default-avatar.png'}}" mode="aspectFill" />
+        <view class="friend-info">
+          <text class="friend-name">{{item.nickname || item.username}}</text>
+          <text class="friend-level">Lv.{{item.level}}</text>
+        </view>
+      </view>
+      <view class="friend-actions flex-row">
+        <view class="visit-btn" data-friendid="{{item.id}}" bindtap="onVisitFriend">
+          <text>🏠 访问</text>
+        </view>
+        <view class="steal-btn" data-friendid="{{item.id}}" data-plotid="{{item.ready_plot_id}}" bindtap="onStealCrop" wx:if="{{item.ready_plot_id}}">
+          <text>🤫 偷菜</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <view wx:if="{{activeTab === 'notify'}}">
+    <view wx:if="{{notifications.length === 0 && !loading}}" class="empty-state">
+      <text class="icon">🔔</text>
+      <text>暂无消息</text>
+    </view>
+    <view wx:for="{{notifications}}" wx:key="id" class="notify-item card">
+      <text class="notify-text">{{item.message}}</text>
+      <text class="notify-time">{{item.created_at}}</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading"><view class="loading-spinner"></view></view>
+</view>

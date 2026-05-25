@@ -1,0 +1,53 @@
+<!-- pages/rank/rank.wxml -->
+<view class="page-rank">
+  <!-- Tab -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'coins' ? 'active' : ''}}" data-tab="coins" bindtap="onTabChange">🪙 金币榜</view>
+    <view class="tab-item {{activeTab === 'level' ? 'active' : ''}}" data-tab="level" bindtap="onTabChange">⭐ 等级榜</view>
+    <view class="tab-item {{activeTab === 'friends' ? 'active' : ''}}" data-tab="friends" bindtap="onTabChange">👥 好友榜</view>
+  </view>
+
+  <!-- 前三名 -->
+  <view class="top3" wx:if="{{rankings.length >= 3}}">
+    <view class="top-item second">
+      <text class="medal">🥈</text>
+      <image class="top-avatar" src="{{rankings[1].avatar_url}}" mode="aspectFill" />
+      <text class="top-name">{{rankings[1].nickname || rankings[1].username}}</text>
+      <text class="top-value">{{activeTab === 'coins' ? rankings[1].coins + '🪙' : 'Lv.' + rankings[1].level}}</text>
+    </view>
+    <view class="top-item first">
+      <text class="medal">🥇</text>
+      <image class="top-avatar champion" src="{{rankings[0].avatar_url}}" mode="aspectFill" />
+      <text class="top-name">{{rankings[0].nickname || rankings[0].username}}</text>
+      <text class="top-value">{{activeTab === 'coins' ? rankings[0].coins + '🪙' : 'Lv.' + rankings[0].level}}</text>
+    </view>
+    <view class="top-item third">
+      <text class="medal">🥉</text>
+      <image class="top-avatar" src="{{rankings[2].avatar_url}}" mode="aspectFill" />
+      <text class="top-name">{{rankings[2].nickname || rankings[2].username}}</text>
+      <text class="top-value">{{activeTab === 'coins' ? rankings[2].coins + '🪙' : 'Lv.' + rankings[2].level}}</text>
+    </view>
+  </view>
+
+  <!-- 排名列表 -->
+  <view class="rank-list">
+    <view wx:for="{{rankings}}" wx:key="id" wx:if="{{item.rank > 3}}" class="rank-item card flex-between">
+      <view class="flex-row">
+        <text class="rank-num">{{item.rank}}</text>
+        <image class="rank-avatar" src="{{item.avatar_url}}" mode="aspectFill" />
+        <view>
+          <text class="rank-name">{{item.nickname || item.username}}</text>
+          <text class="rank-level">Lv.{{item.level}}</text>
+        </view>
+      </view>
+      <text class="rank-value">{{activeTab === 'coins' ? item.coins + '🪙' : 'Lv.' + item.level}}</text>
+    </view>
+  </view>
+
+  <!-- 我的排名 -->
+  <view class="my-rank card" wx:if="{{myRank}}">
+    <text>我的排名: 第{{myRank}}名</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading"><view class="loading-spinner"></view></view>
+</view>

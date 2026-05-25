@@ -1,0 +1,80 @@
+<!-- pages/profile/profile.wxml -->
+<view class="page-profile">
+
+  <!-- 用户信息卡 -->
+  <view class="profile-header">
+    <image class="profile-avatar" src="{{userInfo.avatar_url || '/images/default-avatar.png'}}" mode="aspectFill" bindtap="onUpdateProfile" />
+    <view class="profile-name">{{userInfo.nickname || '农场新手'}}</view>
+    <view class="profile-level">Lv.{{level}}</view>
+    <view class="exp-bar-mini">
+      <view class="progress-bar"><view class="fill" style="width: {{exp / expMax * 100}}%"></view></view>
+    </view>
+    <text class="exp-label">EXP {{exp}}/{{expMax}}</text>
+  </view>
+
+  <!-- 资产 -->
+  <view class="assets-row">
+    <view class="asset-item">
+      <text class="asset-icon">🪙</text>
+      <text class="asset-value">{{coins}}</text>
+      <text class="asset-label">金币</text>
+    </view>
+    <view class="asset-item">
+      <text class="asset-icon">💎</text>
+      <text class="asset-value">{{diamonds}}</text>
+      <text class="asset-label">钻石</text>
+    </view>
+    <view class="asset-item">
+      <text class="asset-icon">📅</text>
+      <text class="asset-value">{{signinDays}}</text>
+      <text class="asset-label">连续签到</text>
+    </view>
+  </view>
+
+  <!-- 签到 -->
+  <view class="card signin-card">
+    <view class="card-title flex-between">
+      <text>📅 每日签到</text>
+      <view class="signin-btn {{signinToday ? 'signed' : ''}}" bindtap="onSignin">
+        {{signinToday ? '已签到 ✓' : '签到'}}
+      </view>
+    </view>
+    <view class="signin-days">
+      <view wx:for="{{signinRewards}}" wx:key="day" class="day-item {{item.claimed ? 'claimed' : ''}} {{item.today ? 'today' : ''}}">
+        <text class="day-num">Day{{item.day}}</text>
+        <text class="day-reward">+{{item.reward}}🪙</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 成就 -->
+  <view class="card" wx:if="{{achievements.length > 0}}">
+    <view class="card-title">🏆 成就 ({{achievements.length}})</view>
+    <view class="achievement-scroll">
+      <view wx:for="{{achievements}}" wx:key="id" class="achievement-item {{item.unlocked ? '' : 'locked'}}">
+        <text class="ach-icon">{{item.icon || '🏅'}}</text>
+        <text class="ach-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="card menu-card">
+    <view class="menu-item" bindtap="goBag">
+      <text>🎒 我的背包</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goRank">
+      <text>🏆 排行榜</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goLandManage">
+      <text>🌱 土地管理</text>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="onUpdateProfile">
+      <text>👤 修改资料</text>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+</view>

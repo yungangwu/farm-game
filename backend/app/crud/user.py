@@ -18,6 +18,11 @@ async def get_user_by_id(db: AsyncSession, user_id: UUID) -> User | None:
     return result.scalar_one_or_none()
 
 
+async def get_user_by_openid(db: AsyncSession, openid: str) -> User | None:
+    result = await db.execute(select(User).where(User.openid == openid))
+    return result.scalar_one_or_none()
+
+
 async def create_user(db: AsyncSession, user_data: UserCreate) -> User:
     user = User(username=user_data.username, hashed_password=get_password_hash(user_data.password))
     db.add(user)

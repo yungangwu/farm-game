@@ -1,0 +1,53 @@
+/* pages/profile/profile.wxss */
+.page-profile { padding: 20rpx; padding-bottom: 60rpx; }
+
+.profile-header {
+  background: linear-gradient(135deg, #4CAF50, #81C784);
+  margin: -20rpx -20rpx 20rpx -20rpx;
+  padding: 40rpx 20rpx 30rpx;
+  text-align: center;
+  border-radius: 0 0 32rpx 32rpx;
+}
+
+.profile-avatar {
+  width: 128rpx; height: 128rpx; border-radius: 50%; border: 4rpx solid rgba(255,255,255,0.6); margin-bottom: 12rpx;
+}
+
+.profile-name { color: #fff; font-size: 34rpx; font-weight: 600; }
+.profile-level { color: #FFD700; font-size: 26rpx; margin-top: 4rpx; }
+
+.exp-bar-mini { width: 60%; margin: 12rpx auto 0; }
+.exp-bar-mini .progress-bar { height: 10rpx; background: rgba(255,255,255,0.3); border-radius: 5rpx; overflow: hidden; }
+.exp-bar-mini .fill { height: 100%; background: #FFD700; border-radius: 5rpx; transition: width 0.3s; }
+.exp-label { color: rgba(255,255,255,0.7); font-size: 20rpx; display: block; margin-top: 4rpx; }
+
+.assets-row { display: flex; margin-bottom: 20rpx; }
+.asset-item { flex: 1; text-align: center; background: var(--bg-card); border-radius: 16rpx; padding: 20rpx; margin: 0 8rpx; box-shadow: 0 2rpx 8rpx var(--shadow); }
+.asset-icon { font-size: 40rpx; display: block; }
+.asset-value { font-size: 32rpx; font-weight: bold; color: #333; display: block; margin: 4rpx 0; }
+.asset-label { font-size: 22rpx; color: #999; }
+
+/* 签到 */
+.signin-card { margin-bottom: 20rpx; }
+.card-title { font-size: 30rpx; font-weight: 600; margin-bottom: 16rpx; }
+.signin-btn { background: #FF9800; color: #fff; padding: 8rpx 28rpx; border-radius: 20rpx; font-size: 26rpx; }
+.signin-btn.signed { background: #ccc; }
+.signin-days { display: flex; justify-content: space-between; }
+.day-item { text-align: center; width: 80rpx; }
+.day-num { font-size: 20rpx; color: #999; display: block; }
+.day-reward { font-size: 22rpx; color: #FF9800; display: block; margin-top: 4rpx; }
+.day-item.claimed .day-reward { color: #4CAF50; }
+.day-item.today { background: #E8F5E9; border-radius: 8rpx; padding: 4rpx; }
+
+/* 成就 */
+.achievement-scroll { display: flex; overflow-x: auto; white-space: nowrap; padding: 8rpx 0; }
+.achievement-item { display: inline-flex; flex-direction: column; align-items: center; width: 100rpx; margin-right: 12rpx; }
+.achievement-item.locked { opacity: 0.4; }
+.ach-icon { font-size: 40rpx; }
+.ach-name { font-size: 18rpx; color: #666; margin-top: 4rpx; }
+
+/* 菜单 */
+.menu-card { padding: 0; overflow: hidden; }
+.menu-item { display: flex; justify-content: space-between; align-items: center; padding: 28rpx 24rpx; border-bottom: 1rpx solid #f5f5f5; font-size: 28rpx; }
+.menu-item:last-child { border-bottom: none; }
+.menu-arrow { font-size: 36rpx; color: #ccc; }

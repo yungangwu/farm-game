@@ -1,0 +1,45 @@
+<!-- pages/shop/shop.wxml -->
+<view class="page-shop">
+  <!-- 金币栏 -->
+  <view class="coins-bar card flex-between">
+    <text class="page-title">🏪 商店</text>
+    <view class="coins-display">
+      <text>🪙</text>
+      <text class="coins-value">{{coins}}</text>
+    </view>
+  </view>
+
+  <!-- Tab栏 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'seeds' ? 'active' : ''}}" data-tab="seeds" bindtap="onTabChange">🌱 种子</view>
+    <view class="tab-item {{activeTab === 'tools' ? 'active' : ''}}" data-tab="tools" bindtap="onTabChange">🔧 道具</view>
+    <view class="tab-item {{activeTab === 'decor' ? 'active' : ''}}" data-tab="decor" bindtap="onTabChange">🎨 装饰</view>
+  </view>
+
+  <!-- 种子列表 -->
+  <view wx:if="{{activeTab === 'seeds'}}" class="item-grid">
+    <view wx:for="{{seeds}}" wx:key="id" class="item-card card">
+      <text class="item-emoji">{{item.emoji}}</text>
+      <text class="item-name">{{item.name}}</text>
+      <view class="item-meta">
+        <text class="item-time">⏱ {{item.grow_time >= 60 ? (item.grow_time / 60) + '分钟' : item.grow_time + '秒'}}</text>
+        <text class="item-profit">+{{item.sell_price}}🪙</text>
+      </view>
+      <view class="item-buy" data-cropid="{{item.id}}" data-price="{{item.seed_price}}" bindtap="onBuySeed">
+        <text class="buy-btn {{coins < item.seed_price ? 'disabled' : ''}}">{{item.seed_price}} 🪙</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 道具列表(暂未开放) -->
+  <view wx:if="{{activeTab === 'tools'}}" class="empty-state">
+    <text class="icon">🔧</text>
+    <text>道具商城即将上线</text>
+  </view>
+
+  <!-- 装饰列表(暂未开放) -->
+  <view wx:if="{{activeTab === 'decor'}}" class="empty-state">
+    <text class="icon">🎨</text>
+    <text>装饰商城即将上线</text>
+  </view>
+</view>

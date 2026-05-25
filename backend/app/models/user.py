@@ -21,6 +21,7 @@ class User(Base):
     hashed_password: Mapped[str] = mapped_column(String(255), nullable=False)
     nickname: Mapped[str | None] = mapped_column(String(100), nullable=True)
     avatar_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    openid: Mapped[str | None] = mapped_column(String(128), unique=True, index=True, nullable=True)  # 微信openid
     level: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
     experience: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
     coins: Mapped[int] = mapped_column(Integer, nullable=False, default=1000, server_default="1000")

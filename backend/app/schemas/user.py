@@ -30,3 +30,12 @@ class UserResponse(BaseModel):
 class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
+
+class WxLoginRequest(BaseModel):
+    code: str = Field(description="wx.login获取的code")
+
+
+class WxLoginResponse(BaseModel):
+    token: str
+    user: UserResponse

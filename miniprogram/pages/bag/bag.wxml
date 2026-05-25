@@ -1,0 +1,23 @@
+<!-- pages/bag/bag.wxml -->
+<view class="page-bag">
+  <view class="page-title">🎒 我的背包</view>
+  <view wx:if="{{!loading && items.length === 0}}" class="empty-state">
+    <text class="icon">📦</text>
+    <text>背包空空如也</text>
+  </view>
+  <view wx:if="{{!loading}}" class="bag-list">
+    <view wx:for="{{items}}" wx:key="item_id" class="bag-item card flex-between">
+      <view class="flex-row">
+        <text class="item-emoji">{{item.cropDef.emoji || '📦'}}</text>
+        <view>
+          <text class="item-name">{{item.cropDef.name || item.item_id}}</text>
+          <text class="item-qty">x{{item.quantity}}</text>
+        </view>
+      </view>
+      <view class="sell-btn" data-itemid="{{item.item_id}}" data-qty="{{item.quantity}}" bindtap="onSellItem">
+        <text>出售</text>
+      </view>
+    </view>
+  </view>
+  <view wx:if="{{loading}}" class="loading"><view class="loading-spinner"></view></view>
+</view>
