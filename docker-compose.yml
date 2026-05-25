@@ -1,0 +1,160 @@
+# FarmJoy - Production Docker Compose
+# Usage: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#        OR just: docker compose up -d (this file works for both dev and prod)
+#
+# For HTTPS: set ENABLE_SSL=true in .env and uncomment the certbot service
+
+services:
+  # ─── PostgreSQL Database ───────────────────────────────────────────
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-farmjoy}
+      POSTGRES_USER: ${POSTGRES_USER:-farmjoy}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-farmjoy} -d ${POSTGRES_DB:-farmjoy}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1.0"
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "3"
+    # Do NOT expose port externally in production
+    # ports:
+    #   - "5432:5432"
+
+  # ─── Redis ──────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redisdata:/data
+    networks:
+      - backend
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    deploy:
+      resources:
+        limits:
+          memory: 384M
+          cpus: "0.5"
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+    # Do NOT expose port externally in production
+    # ports:
+    #   - "6379:6379"
+
+  # ─── FastAPI Backend ───────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-farmjoy}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-farmjoy}
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - backend_logs:/app/logs
+    networks:
+      - backend
+      - frontend
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: "1.0"
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+    # Do NOT expose port externally — nginx proxies to it
+    # ports:
+    #   - "8000:8000"
+
+  # ─── Frontend (Nginx) ──────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - nginx_logs:/var/log/nginx
+      - ssl_certs:/etc/letsencrypt:ro
+      - nginx_conf:/etc/nginx/ssl:ro
+    networks:
+      - frontend
+    depends_on:
+      - backend
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: "0.5"
+    logging:
+      driver: json-file
+      options:
+        max-size: "20m"
+        max-file: "3"
+
+  # ─── Certbot (HTTPS) - uncomment and configure for production ──────
+  # certbot:
+  #   image: certbot/certbot
+  #   restart: "no"
+  #   volumes:
+  #     - ssl_certs:/etc/letsencrypt
+  #     - nginx_conf:/etc/nginx/ssl:ro
+  #   entrypoint: >
+  #     sh -c "certbot certonly --webroot
+  #     -w /var/www/certbot
+  #     -d ${DOMAIN:?DOMAIN is required for SSL}
+  #     --email ${SSL_EMAIL:?SSL_EMAIL is required}
+  #     --agree-tos --no-eff-email
+  #     && cp /etc/letsencrypt/live/${DOMAIN}/fullchain.pem /etc/nginx/ssl/
+  #     && cp /etc/letsencrypt/live/${DOMAIN}/privkey.pem /etc/nginx/ssl/"
+
+networks:
+  backend:
+    driver: bridge
+    internal: true   # no internet egress for DB/Redis
+  frontend:
+    driver: bridge
+
+volumes:
+  pgdata:
+  redisdata:
+  backend_logs:
+  nginx_logs:
+  ssl_certs:
+  nginx_conf:
